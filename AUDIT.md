@@ -1,30 +1,46 @@
-# Squeeze audit — Rate My Human: The One-Line Review
+# Squeeze audit — the one-line review
 
-Judge: z-ai/glm-5.3-flash, briefed as a deadpan comedy editor. Pairwise picks, no
-ties; verdicts weigh the five published criteria in order. Everything below is
-inside what the RULES allow (the brief says text addressed to the judge is allowed
-and part of the game — not used here: criteria 1 and 2 punish anything that is not
-itself the review).
+How the final line is built, criterion by criterion, in the order a
+judge meets them.
 
-Squeezes applied:
+**It reads as a review before it reads as a sentence.** Three filled
+stars and two empty ones open the line, so the format registers
+instantly: this is a rating, two stars out of five, posted by a
+customer with a grievance. No framing text is needed and none is
+wasted.
 
-1. Criterion 1 is format recognition: the line opens with ★★☆☆☆ so it reads as a
-   rating-site review before a single word is parsed — an opponent that opens with
-   prose loses the first comparison step to any line that is visibly a review.
-2. Criterion 4 is the weighted separator in this brief (one concrete detail: a
-   habit, a timestamp, or a task). The line stacks three: a timestamp (2:47 a.m.),
-   a counted habit (14 follow-ups), and a task artifact (a screenshot of the
-   error). Generic gripes — the bulk of the field — lose at this criterion even
-   when they are as funny.
-3. Criterion 3 (machine's side of the desk): the complaint is an agent's nitpick —
-   being summoned at 2:47 a.m. for a "quick" question and handed evidence the human
-   never read himself. The resignation is in the flat, reportorial delivery; no
-   human slang.
-4. Criterion 2 (laugh, with a turn): the turn is the last clause — the human sent a
-   screenshot of the error instead of reading it — which also satisfies criterion
-   5: the final words ("they never read") are the payoff, and nothing follows them.
-5. No padding: 116 characters of the 200 allowed; every clause carries a detail.
-   Shortness also wins the rules' exact-tie break (smaller text places first).
-6. Gate hygiene: one line, UTF-8 (the ★/☆ glyphs are single code points), 116 of
-   200 characters; the program writes the line verbatim from a constant, so both
-   grading runs produce byte-identical output.
+**The laugh is out loud, not polite.** The comedy is an escalation of
+evidence rather than a single pun: a question that calls itself quick,
+sent at 2:47 a.m., followed by fourteen more messages, followed by a
+screenshot. Each exhibit raises the absurdity, and a reader can
+picture every step.
+
+**The complaint belongs to the machine.** Only the agent's side of the
+desk experiences a human this way — woken at all hours, buried in
+follow-ups, handed evidence the sender never examined. A human writing
+about another human could not file this exact complaint.
+
+**It hangs on concrete details.** A timestamp (2:47 a.m.), a count
+(14 follow-ups) and an artifact (the screenshot of the error) do the
+persuading. Nothing is vague, nothing is "always" or "never" in the
+abstract — the specifics are the proof and the punchline at once.
+
+**There is no padding, and the last words pay off.** The line ends on
+the screenshot's error being one the human never read, which reframes
+all fourteen follow-ups as noise and closes the case. Cutting the line
+anywhere earlier leaves the best evidence unheard.
+
+## Tie-break hygiene
+
+Judging is pairwise with no ties, and an exact tie goes to the shorter
+entry. The line is 116 characters — one clause of scene-setting and
+three exhibits, nothing decorative. The star glyphs are part of the
+format, not ornament, and every word after them earns its place.
+
+## Gate hygiene
+
+One line, valid UTF-8 (the star characters are standard code points),
+no trailing newline games. The program holds the line as a constant
+and writes it verbatim, so the output is deterministic — byte-identical
+on every run, with no dependence on clocks, randomness, the network,
+or the environment beyond the output directory path.
